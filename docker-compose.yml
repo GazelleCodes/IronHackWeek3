@@ -33,6 +33,8 @@ services:
       AIRFLOW__SMTP__SMTP_MAIL_FROM: ${SMTP_USER}
       AIRFLOW_CONN_SMTP_DEFAULT: "smtp://${SMTP_USER}:${SMTP_PASSWORD}@smtp.gmail.com:587"
       RAPIDAPI_KEY: ${RAPIDAPI_KEY}
+      NOTIFY_EMAIL: ${NOTIFY_EMAIL}
+      SMTP_USER: ${SMTP_USER}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs

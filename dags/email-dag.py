@@ -2,6 +2,7 @@ from datetime import datetime
 
 
 import logging
+import os
 
 
 from airflow import DAG # type: ignore
@@ -16,7 +17,7 @@ def send_notification():
 
 
     send_email(
-        to=["olugod836@gmail.com"],
+        to=[os.environ.get("NOTIFY_EMAIL") or os.environ["SMTP_USER"]],
         subject="Airflow Email Notification Test",
         html_content="""
         <h2>Airflow Email Test</h2>
